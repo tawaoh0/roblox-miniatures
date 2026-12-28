@@ -2,6 +2,7 @@
 """Assemble des prompts de miniatures Roblox. Sans dépendance.
 
 prompt.py --scenes GENRE [GENRE]     liste courte des scènes
+prompt.py --styles [GENRE]           styles visuels par genre
 prompt.py -o FICHIER.md < demande    écrit les prompts complets (JSON sur l'entrée standard)
 prompt.py --copier FICHIER.md N      copie le prompt N dans le presse-papiers
 """
@@ -14,7 +15,6 @@ STYLES = {
     "pixel": "Clean high-quality pixel art, visible chunky pixels, limited saturated palette, thick white sticker outline with a thin dark edge around each element.",
     "anime": "Explosive anime key visual, sharp cel shading, thick black outlines, dramatic rim light, strong glow in one single color, deep blacks, extremely saturated colors.",
     "cartoon": "Bold 2D cartoon illustration, thick clean outlines, exaggerated expressions, flat saturated colors with simple two-tone shading.",
-    "horreur": "Dark cinematic 3D render with blocky Roblox characters, one single strong light source, deep shadows, light fog, mostly two colors.",
 }
 SOMBRES = {"nuit", "lave", "toxique"}
 
@@ -26,6 +26,42 @@ def lire(*p):
 
 def lumieres():
     return dict(re.findall(r"^- (\w+) : `(.+)`$", lire("variantes.md").split("## Lieux")[0], re.M))
+
+
+def styles():
+    """{genre: {"vu", "heros", "1", "2"}} depuis references/styles.md."""
+    res = {}
+    for bloc in re.split(r"^## ", lire("styles.md"), flags=re.M)[1:]:
+        champ = lambda motif: (re.search(motif, bloc, re.M) or [None, ""])[1]
+        res[bloc.split("\n")[0].strip()] = {"vu": champ(r"^Vu : (.+)$"), "heros": champ(r"^- Héros : (.+)$"),
+                                            **dict(re.findall(r"^- (\d) : `(.+)`$", bloc, re.M))}
+    return res
+
+
+def lister_styles(genres):
+    st = styles()
+    for g in genres or st:
+        if g not in st:
+            sys.exit(f"Genre inconnu : {g}. Possibles : {' '.join(st)}")
+        print(f"{g} : {st[g]['vu']}")
+        if genres:
+            print("".join(f"  {g}/{n} : {st[g][n]}\n" for n in "12"), end="")
+
+
+def choisir_style(demande, genre, alertes):
+    """Renvoie (rendu, héros du genre). demande : nom général, genre, genre/2 ou description libre."""
+    st = styles()
+    if demande in STYLES:
+        return STYLES[demande], ""
+    nom, _, n = (demande or genre).partition("/")
+    if nom in st:
+        if (n or "1") not in "12":
+            sys.exit(f"Style inconnu : {demande}. Possibles : {nom}/1 {nom}/2")
+        return st[nom][n or "1"], st[nom]["heros"]
+    if demande:
+        return demande, ""
+    alertes.append("pas de genre : style roblox général")
+    return STYLES["roblox"], ""
 
 
 def scenes(genre):
@@ -83,7 +119,9 @@ def assembler(d, im, lum):
     texte = im.get("texte", "" if icone else base.get("texte", ""))
     if im.get("texte") and len(texte.split()) > 3:
         alertes.append("texte de plus de 3 mots")
-    style = im.get("style") or d.get("style") or "roblox"
+    if d.get("genre") and d["genre"] not in styles():
+        sys.exit(f"Genre inconnu : {d['genre']}. Possibles : {' '.join(styles())}")
+    rendu, heros = choisir_style(im.get("style") or d.get("style") or "", d.get("genre") or genre, alertes)
     fond = im.get("fond") or ("plain bright color" if icone else "only what the scene describes")
 
     L = [f"Create a professional Roblox game {'icon, square 1:1, 1024x1024' if icone else 'thumbnail, 16:9, 1920x1080'}, for a game about: {d['pitch'].rstrip('.')}.",
@@ -91,16 +129,16 @@ def assembler(d, im, lum):
     if poser:
         L.append(f"Do not draw any main character: I will add mine afterwards. Keep a clear empty space {poser}, with visible ground under it and soft even light.")
     elif re.search(r"\bhero\b", scene):
-        L.append(f"The hero: {(d.get('heros') or BACON).rstrip('.')}.")
+        L.append(f"The hero: {(d.get('heros') or heros or BACON).rstrip('.')}.")
     if im.get("camera"):
         L.append(f"Camera: {im['camera']}.")
     L.append(f"Background: {fond}{'' if icone else ', simple and slightly blurred so that the main subject stands out'}.")
     L.append(f"Light and colors: {lum.get(cle, cle)}. Strong contrast between the subject and the background, warm colors against cool colors. "
              + ("Dark mood, but the subject itself stays bright and readable." if sombre else "Bright, saturated image, never dull or murky."))
-    L.append("Style: " + STYLES.get(style, style))
+    L.append("Style: " + rendu)
     L.append(f'Text: only "{texte}", in huge chunky rounded letters, white to yellow, very thick dark outline, slightly tilted, about 5% of the image, in the emptiest area, never over a face, perfectly spelled. No other words.'
              if texte else "No text at all, no letters, no numbers.")
-    L.append("If images are attached, they show the real characters and objects of the game: keep their exact shapes, colors and outfits.")
+    L.append("If images are attached, they show the real characters and objects of the game: keep their recognizable shapes, colors and outfits, but redraw them in the style described above.")
     non = [] if re.search(r"spark|lightning|ember|explo", scene, re.I) else ["no sparks or lightning everywhere"]
     non.append("no small details")
     if not re.search(r"crowd|circle of|horde|dozens|rows of|three |twelve|workers|customers", scene, re.I):
@@ -154,6 +192,7 @@ def copier(fichier, n):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == "--scenes": lister(a[1:])
+    elif a and a[0] == "--styles": lister_styles(a[1:])
     elif len(a) == 2 and a[0] == "-o": ecrire(a[1])
     elif len(a) == 3 and a[0] == "--copier": copier(a[1], a[2])
     else: sys.exit(__doc__)

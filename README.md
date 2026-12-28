@@ -8,6 +8,7 @@ Skill pour Claude qui écrit des prompts de miniatures et d'icônes Roblox, prê
 
 - **Une méthode** : une seule idée, trois éléments au plus, un sujet énorme, peu de texte.
 - **150 scènes** classées en 15 genres (RPG, simulateur, tycoon, obby, horreur…).
+- **Un style visuel par genre** : 17 genres, deux rendus chacun, choisis automatiquement.
 - **Une étude de 12 157 miniatures** de 2 653 jeux Roblox, avec les chiffres par genre.
 - **Des variantes et des phrases de correction** pour les images ratées.
 

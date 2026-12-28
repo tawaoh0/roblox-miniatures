@@ -21,13 +21,17 @@ info essentielle manque ; sinon suppose et signale-le. Uniquement ce qui existe 
 `python3 <skill>/scripts/prompt.py --scenes <genre>` donne 10 scènes en liste courte (deux genres au plus) :
 rpg combat simulateur tycoon obby horreur survie roleplay defense tir sport course fete puzzle mode
 
+Chaque genre a aussi son **style visuel** (`references/styles.md`), appliqué automatiquement : ne mets pas
+du bacon 3D partout. `--styles` résume les genres, `--styles <genre>` montre ses deux rendus. En plus des
+genres ci-dessus : aventure, social. Prends le style 2 s'il ressemble davantage au vrai jeu.
+
 Par défaut 4 miniatures et 1 icône, aux idées vraiment différentes (action, curiosité, évolution,
 émotion), choisies pour coller à l'action réelle du jeu. Scène inventée si elle montre mieux le jeu.
 
 ## 3. Les prompts
 ```bash
 python3 <skill>/scripts/prompt.py -o <dossier>/PROMPTS_MINIATURES.md <<'JSON'
-{"jeu": "Nom", "pitch": "stealing monsters from a sleeping giant",
+{"jeu": "Nom", "genre": "simulateur", "pitch": "stealing monsters from a sleeping giant",
  "objets": {"giant": "a funny giant with lavender skin and a blue nightcap"},
  "images": [
   {"base": "simulateur/3", "V": "a golden skeleton dragon", "E": "{giant}", "joindre": "giant.png"},
@@ -39,8 +43,9 @@ JSON
 Valeurs en anglais, sauf `jeu`, `titre`, `idee`, `joindre`. `<dossier>` : `docs/` du jeu, sinon le dossier courant.
 
 - `base` reprend scène, texte et lumière ; `V` `E` `W` `F` remplacent ses éléments. Tout champ peut être redéfini (`"texte": ""` = sans texte) ; adapte `titre` et `idee` au jeu.
+- `genre` : toujours le donner, il choisit le style de toutes les images (sinon celui de la `base`).
 - `objets` : une description écrite une fois, réutilisée avec `{nom}`.
-- Facultatif : `heros` (défaut : avatar « bacon »), `style` (roblox, pixel, anime, cartoon, horreur, ou libre), `fond`, `camera`, `lumiere` (azur soir nuit lave jade magie neige ville toxique).
+- Facultatif : `heros` (défaut : celui du genre, sinon avatar « bacon »), `style` (`rpg/2`, un autre genre, roblox, pixel, anime, cartoon, ou libre), `fond`, `camera`, `lumiere` (azur soir nuit lave jade magie neige ville toxique).
 - `"sans_heros": "on the left"` laisse la place d'un personnage ajouté après. Avec une `base`, seulement celles marquées « sans héros possible ».
 
 Pour écrire une scène : une idée, trois éléments au plus, sujet énorme (près de la moitié de l'image),
