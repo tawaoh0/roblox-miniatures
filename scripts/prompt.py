@@ -10,6 +10,7 @@ import json, os, re, subprocess, sys
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACON = "a classic blocky Roblox avatar: shiny brown wavy bacon-style hair, light grey blocky head, arms and hands, open black jacket over a blue t-shirt, dark jeans, light grey shoes"
+CORPS = "ROBLOX BODY (most important rule): every human character is a Roblox avatar drawn in this style. Arms and legs are straight rectangular blocks, the torso is a simple box, the head is a rounded block. Each hand is just the plain square end of the block arm: no fingers, no thumb, no nails, no knuckles. Weapons are held against this square block hand. No realistic anatomy, no detailed muscles: chest and muscles are only painted flat on the box torso. Only the face, hair and clothes are detailed. If an attached image shows fingers or realistic arms, do not copy them: replace them with Roblox block arms."
 STYLES = {
     "roblox": "Typical popular Roblox game thumbnail, clean 3D render of blocky Roblox characters and simple objects, smooth plastic look, soft studio light, very bright saturated colors, thin white outline around the main elements.",
     "pixel": "Clean high-quality pixel art, visible chunky pixels, limited saturated palette, thick white sticker outline with a thin dark edge around each element.",
@@ -136,6 +137,8 @@ def assembler(d, im, lum):
     L.append(f"Light and colors: {lum.get(cle, cle)}. Strong contrast between the subject and the background, warm colors against cool colors. "
              + ("Dark mood, but the subject itself stays bright and readable." if sombre else "Bright, saturated image, never dull or murky."))
     L.append("Style: " + rendu)
+    if d.get("corps") != "libre" and im.get("corps") != "libre":
+        L.append(CORPS)
     L.append(f'Text: only "{texte}", in huge chunky rounded letters, white to yellow, very thick dark outline, slightly tilted, about 5% of the image, in the emptiest area, never over a face, perfectly spelled. No other words.'
              if texte else "No text at all, no letters, no numbers.")
     L.append("If images are attached, they show the real characters and objects of the game: keep their recognizable shapes, colors and outfits, but redraw them in the style described above.")

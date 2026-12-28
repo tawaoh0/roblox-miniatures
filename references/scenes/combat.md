@@ -35,7 +35,7 @@ Un combattant au centre d’un cercle d’ennemis.
 
 ## 6. Le coup dans les airs
 L’adversaire s’envole, l’arène explose.
-- Scène : Side view: the hero, low on the left, lands an uppercut. {E:A huge muscular brawler} is lifted off the ground toward the top right corner, face deformed and funny, small rocks floating around the impact.
+- Scène : Side view: the hero, low on the left, lands an uppercut. {E:A huge blocky brawler} is lifted off the ground toward the top right corner, face deformed and funny, small rocks floating around the impact.
 - Texte : K.O.!
 - Lumière : soir
 

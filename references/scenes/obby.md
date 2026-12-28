@@ -4,7 +4,7 @@ Format : titre, idée, scène, texte proposé, lumière.
 
 ## 1. Le saut impossible
 Suspendu dans le vide, à un doigt de la plateforme.
-- Scène : Seen from above, dizzying: the hero is in mid-jump toward the camera, arm stretched out, his fingers a few inches from the edge of a colorful platform. Far below, tiny platforms and clouds. Scared face, mouth open.
+- Scène : Seen from above, dizzying: the hero is in mid-jump toward the camera, arm stretched out, his square block hand a few inches from the edge of a colorful platform. Far below, tiny platforms and clouds. Scared face, mouth open.
 - Texte : SO CLOSE!
 - Lumière : azur
 
@@ -48,7 +48,7 @@ Des cases, un choix, une mauvaise surprise.
 
 ## 8. La ligne d’arrivée
 À un pas de gagner.
-- Scène : Side view: the hero dives forward, stretched out horizontally, his fingertips touching a red finish ribbon. Behind him, the last platforms crumble and fall. Checkered flags, golden light on the right.
+- Scène : Side view: the hero dives forward, stretched out horizontally, his square block hand touching a red finish ribbon. Behind him, the last platforms crumble and fall. Checkered flags, golden light on the right.
 - Texte : FINISH!
 - Lumière : soir
 

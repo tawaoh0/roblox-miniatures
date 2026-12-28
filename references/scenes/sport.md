@@ -10,7 +10,7 @@ Le ballon fonce droit vers nous.
 
 ## 2. L’arrêt impossible
 Le gardien en vol, un doigt sur le ballon.
-- Scène : The hero, as a goalkeeper, flies horizontally across the whole frame, his giant glove in the foreground touching {W:a glowing ball} with one fingertip. Net and stadium lights blurry behind.
+- Scène : The hero, as a goalkeeper, flies horizontally across the whole frame, his giant glove in the foreground touching {W:a glowing ball} with its edge. Net and stadium lights blurry behind.
 - Texte : SAVED!
 - Lumière : nuit
 

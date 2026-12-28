@@ -44,6 +44,7 @@ Valeurs en anglais, sauf `jeu`, `titre`, `idee`, `joindre`. `<dossier>` : `docs/
 
 - `base` reprend scène, texte et lumière ; `V` `E` `W` `F` remplacent ses éléments. Tout champ peut être redéfini (`"texte": ""` = sans texte) ; adapte `titre` et `idee` au jeu.
 - `genre` : toujours le donner, il choisit le style de toutes les images (sinon celui de la `base`).
+- Corps Roblox : le script impose des bras en blocs, sans doigts, dans tous les styles. N'écris donc jamais « fingers », « palm » ou « muscular », mais « square block hand ». `"corps": "libre"` retire la règle, seulement si l'utilisateur le demande.
 - `objets` : une description écrite une fois, réutilisée avec `{nom}`.
 - Facultatif : `heros` (défaut : celui du genre, sinon avatar « bacon »), `style` (`rpg/2`, un autre genre, roblox, pixel, anime, cartoon, ou libre), `fond`, `camera`, `lumiere` (azur soir nuit lave jade magie neige ville toxique).
 - `"sans_heros": "on the left"` laisse la place d'un personnage ajouté après. Avec une `base`, seulement celles marquées « sans héros possible ».

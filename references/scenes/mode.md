@@ -38,7 +38,7 @@ L’artiste est fier, la cliente beaucoup moins.
 
 ## 6. Le mannequin à habiller
 Tout est à inventer.
-- Scène : In the center, a plain white mannequin under a spotlight. All around it, floating in a circle, {W:colorful shoes, hats, glasses and jackets}. The hero, on the left, hesitates with one finger on his chin.
+- Scène : In the center, a plain white mannequin under a spotlight. All around it, floating in a circle, {W:colorful shoes, hats, glasses and jackets}. The hero, on the left, hesitates with one square block hand on his chin.
 - Texte : CREATE
 - Lumière : magie
 - Sans héros (à poser après) : In the center, a plain white mannequin under a spotlight. All around it, floating in a circle, {W:colorful shoes, hats, glasses and jackets}. The left side is empty.

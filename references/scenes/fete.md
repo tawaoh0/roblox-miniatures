@@ -42,10 +42,10 @@ Un seul joueur reste sur la plateforme.
 
 ## 7. Le vote
 Tous les doigts pointent la même personne.
-- Scène : The hero in the center, close-up, pointing at himself, innocent and panicked face. From all the edges of the frame, eight blocky hands of different colors point their finger at him.
+- Scène : The hero in the center, close-up, pointing at himself, innocent and panicked face. From all the edges of the frame, eight blocky hands of different colors point at him.
 - Texte : NOT ME!
 - Lumière : lave
-- Sans héros (à poser après) : From all the edges of the frame, eight blocky hands of different colors point their finger at the empty center, lit by one spotlight.
+- Sans héros (à poser après) : From all the edges of the frame, eight blocky hands of different colors point at the empty center, lit by one spotlight.
 
 ## 8. La boule géante
 Les joueurs fuient une boule qui roule.
@@ -61,7 +61,7 @@ Une tarte arrive droit sur l’écran.
 
 ## 10. La roue du destin
 L’aiguille hésite entre deux cases.
-- Scène : {W:A giant colorful prize wheel} fills the right two thirds of the frame. The needle stops exactly between a golden slot with a crown and a black slot with a skull. The hero, on the left, can't look and peeks between his fingers.
+- Scène : {W:A giant colorful prize wheel} fills the right two thirds of the frame. The needle stops exactly between a golden slot with a crown and a black slot with a skull. The hero, on the left, can't look and peeks from behind his square block hand.
 - Texte : PLEASE!
 - Lumière : magie
 - Sans héros (à poser après) : {W:A giant colorful prize wheel} fills the right two thirds of the frame. The needle stops exactly between a golden slot with a crown and a black slot with a skull. The stage on the left is empty.
