@@ -51,7 +51,3 @@ anime avec logo en bas (RPG, défense).
 
 Corrélation, pas preuve. Photo d'un seul jour, pendant Noël. La lecture du texte rate des lettres
 stylisées. Icônes non étudiées. Les images appartiennent à leurs auteurs : ne jamais les copier.
-
-## Résultats réels
-
-À compléter : date, jeu, idée de la miniature, taux de clic obtenu.

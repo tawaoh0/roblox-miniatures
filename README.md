@@ -19,7 +19,11 @@ L'étude décrit ce que font les jeux les plus joués. Elle ne garantit pas un t
 git clone https://github.com/tawaoh0/roblox-miniatures.git ~/.claude/skills/roblox-miniatures
 ```
 
-Puis demande par exemple : « Fais-moi des miniatures pour mon jeu de pêche ».
+Puis demande : « Fais-moi des miniatures pour mon jeu de pêche », ou tape `/roblox-miniatures mon jeu de pêche`.
+
+Les prompts sont assemblés par un petit script (Python 3, rien à installer) : Claude écrit peu, donc la skill consomme peu.
+
+Tes préférences et tes taux de clic vont dans `references/perso.md`, qui reste sur ta machine.
 
 ---
 
